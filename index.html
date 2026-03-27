@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Raju's Portfolio</title>
+  <link rel="stylesheet" href="index.css" />
+  <script defer src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("lvXER7ZyYM_vX_R5u");
+    })();
+  </script>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+  <header class="header">
+    <nav>
+      <a href="#" class="logo">Portfolio</a>
+      <div class="f1">
+        <a href="#contact">Contact</a>
+        <a href="#portfolio-section">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#home" id="f6">Home</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="home" id="home">
+    <div class="home-content">
+      <h3>Welcome, It's Me</h3>
+      <h1>Kanakanagaraju Gurajala</h1>
+      <h3>I'm a <span id="f3">Full Stack Developer</span></h3>
+      <p>
+        A passionate Full Stac Developer crafting beautiful, responsive web experiences. With expertise in HTML, CSS, JavaScript, and React, I create user-friendly interfaces that bring ideas to life. Always learning, always growing.
+      </p>
+      <div class="homeicons">
+        <a href="https://www.instagram.com/mr_raju__3308/" title="Instagram"><i class='bx bxl-instagram'></i></a>
+        <a href="#" title="Facebook"><i class='bx bxl-facebook-circle'></i></a>
+        <a href="https://www.linkedin.com/feed/" title="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+        <a href="#" title="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+        <a href="https://github.com/kanakanagaraju" title="GitHub"><i class='bx bxl-github'></i></a>
+      </div>
+      <a href="#about" class="btn-box">More About Me</a>
+      <a href="gurajalakanakanagraju_resume_2026.pdf" download class="f10">Download Resume</a>
+    </div>
+    <div class="homeimg">
+      <img src="raju11.jpg" id="image1" />
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="ramuuu">
+      <div class="about-image">
+        <img src="raju11.jpg" id="img1" />
+      </div>
+      <div class="f4">
+        <h1>About <span class="f5">ME</span></h1>
+        <h2>Full Stack Developer</h2>
+        <p>Hello! I'm Gurajala Kanaka Nagaraju (Raju), a passionate and dedicated Full Stack Developer currently pursuing my B.Tech 4th year at Sir C R Reddy College of Engineering.
+
+With a strong foundation in <b>HTML, CSS, JavaScript, and React</b>, I specialize in creating clean, responsive, and user-friendly web interfaces. I also have working knowledge of <b>Python</b>, which adds to my problem-solving and logic development skills.
+
+I'm always eager to learn new technologies, build real-world projects, and improve the user experience through well-crafted designs and interactive functionality. My goal is to become a professional frontend engineer who can bring creative ideas to life on the web.
+
+Outside of coding, I enjoy exploring new tech trends, contributing to personal projects, and continuously challenging myself to grow as a developer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PORTFOLIO SECTION ========== -->
+  <section class="portfolio-section" id="portfolio-section">
+    <div class="container">
+      <h2 class="section-heading">My <span>Portfolio</span></h2>
+      <p class="section-subtitle">Skills, Projects &amp; Certifications</p>
+
+      <!-- TAB BUTTONS -->
+      <div class="portfolio-tabs">
+        <button class="tab-btn active" onclick="showTab(event, 'skills-tab')">
+          <i class='bx bxs-star'></i> Skills
+        </button>
+        <button class="tab-btn" onclick="showTab(event, 'projects-tab')">
+          <i class='bx bxs-briefcase'></i> Projects
+        </button>
+        <button class="tab-btn" onclick="showTab(event, 'certs-tab')">
+          <i class='bx bxs-award'></i> Certificates
+        </button>
+      </div>
+
+      <!-- SKILLS TAB -->
+      <div id="skills-tab" class="tab-panel active">
+        <div class="panel-toolbar">
+          <h3>Technical Skills</h3>
+          <button class="btn-add" onclick="toggleSkillForm()"><i class='bx bx-plus'></i> Add Skill</button>
+        </div>
+
+        <!-- Add Skill Form -->
+        <div id="skill-form-box" class="form-box" style="display: none;">
+          <input type="text" id="skill-name-input" placeholder="Skill name (e.g., React, Python)" class="form-input" />
+          <input type="file" id="skill-image-input" accept="image/*" class="form-input" />
+          <button onclick="submitSkill()" class="btn-submit">Add Skill</button>
+        </div>
+
+        <!-- Skills Container -->
+        <div id="skills-container" class="skills-container"></div>
+      </div>
+
+      <!-- PROJECTS TAB -->
+      <div id="projects-tab" class="tab-panel">
+        <div class="panel-toolbar">
+          <h3>My Projects</h3>
+          <button class="btn-add" onclick="toggleProjectForm()"><i class='bx bx-plus'></i> Add Project</button>
+        </div>
+
+        <!-- Add Project Form -->
+        <div id="project-form-box" class="form-box" style="display: none;">
+          <input type="text" id="project-name-input" placeholder="Project name" class="form-input" />
+          <input type="file" id="project-image-input" accept="image/*" class="form-input" />
+          <textarea id="project-desc-input" placeholder="Description" class="form-input" rows="3"></textarea>
+          <input type="text" id="project-tags-input" placeholder="Tags (comma separated)" class="form-input" />
+          <input type="url" id="project-demo-input" placeholder="Live demo URL" class="form-input" />
+          <input type="url" id="project-code-input" placeholder="Source code URL" class="form-input" />
+          <button onclick="submitProject()" class="btn-submit">Add Project</button>
+        </div>
+
+        <!-- Projects Container -->
+        <div id="projects-container" class="projects-container"></div>
+      </div>
+
+      <!-- CERTIFICATES TAB -->
+      <div id="certs-tab" class="tab-panel">
+        <div class="panel-toolbar">
+          <h3>Certifications</h3>
+          <button class="btn-add" onclick="toggleCertForm()"><i class='bx bx-plus'></i> Add Certificate</button>
+        </div>
+
+        <!-- Add Certificate Form -->
+        <div id="cert-form-box" class="form-box" style="display: none;">
+          <input type="text" id="cert-name-input" placeholder="Certificate name" class="form-input" />
+          <input type="text" id="cert-issuer-input" placeholder="Issuer (e.g., Udemy)" class="form-input" />
+          <input type="text" id="cert-date-input" placeholder="Date issued" class="form-input" />
+          <input type="file" id="cert-image-input" accept="image/*" class="form-input" />
+          <input type="text" id="cert-skills-input" placeholder="Skills (comma separated)" class="form-input" />
+          <input type="url" id="cert-url-input" placeholder="Certificate URL" class="form-input" />
+          <button onclick="submitCert()" class="btn-submit">Add Certificate</button>
+        </div>
+
+        <!-- Certificates Container -->
+        <div id="certs-container" class="certs-container"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2 class="contact-title">Get In <span>Touch</span></h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Let's Connect!</h3>
+        <p>I'd love to hear from you. Whether you have a project in mind, a question, or just want to say hello - feel free to reach out!</p>
+        <p><strong>📧 Quick responses | 🤝 Professional communication | 💬 Friendly support</strong></p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <input type="tel" id="phone" placeholder="Your Phone Number" required />
+        <input type="text" id="linkedin" placeholder="Your Address" required />
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="button" class="submit-btn" onclick="sendEmail()">Send Message</button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  
+  </body>
+</html>
